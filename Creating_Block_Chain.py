@@ -70,23 +70,23 @@ class Blockchain:
     def serialize_chain(self):
         return [json.loads(block.serialize()) for block in self.chain]
 
-    # 🔑 Authentication function
+   
     def is_valid_chain(self):
         for i in range(1, len(self.chain)):
             curr = self.chain[i]
             prev = self.chain[i - 1]
 
-            # 1. Check hash correctness
+           
             if curr.hash != curr.compute_hash():
                 print(f" Block {i} has invalid hash!")
                 return False
 
-            # 2. Check previous hash link
+           
             if curr.blockheader.previous_hash != prev.hash:
                 print(f" Block {i} has invalid previous hash!")
                 return False
 
-            # 3. Check proof-of-work
+            
             if not curr.hash.startswith("0" * self.difficulty):
                 print(f" Block {i} does not satisfy difficulty!")
                 return False
@@ -107,7 +107,7 @@ print(json.dumps(my_chain.serialize_chain(), indent=2))
 
 my_chain.is_valid_chain()
 
-# Tamper with data (to test validation)
+
 my_chain.chain[2].data = "Block 1 Data"
 print("\nAfter tampering:")
 my_chain.is_valid_chain()
